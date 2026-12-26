@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Virtual Camera Studio — Full Studio</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body class="studio">
+    <div class="app">
+      <!-- ================= TOP BAR ================= -->
+      <header class="topbar">
+        <div class="tb-brand">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="14" height="12" rx="2.5"></rect>
+              <path d="M16 10l6-3v10l-6-3z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="tb-title">Virtual Camera <span class="grad-text">Studio</span></div>
+            <div class="dim" id="tbViewName">Dashboard</div>
+          </div>
+        </div>
+
+        <div class="tb-right">
+          <span class="pill off" id="statusPill"><span class="dot"></span><span id="statusText">OFF</span></span>
+          <div class="tb-toggle">
+            <span class="dim">Virtual Camera</span>
+            <label class="switch"><input type="checkbox" id="masterToggle" /><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="helpBtn" title="Bantuan & keterbatasan">?</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar" id="sidebar">
+          <nav class="nav">
+            <button class="nav-item active" data-view="dashboard">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="media">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><circle cx="8.5" cy="9.5" r="1.8"></circle><path d="M21 16l-5-5L5 20"></path></svg>
+              <span>Media Library</span>
+            </button>
+            <button class="nav-item" data-view="camera">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"></rect><path d="M16 10l6-3v10l-6-3z"></path></svg>
+              <span>Virtual Camera</span>
+            </button>
+            <button class="nav-item" data-view="motion">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-6 5-6h3"></path></svg>
+              <span>Motion Studio</span>
+            </button>
+            <button class="nav-item" data-view="settings">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-foot card card-pad">
+            <div class="dim">Status engine</div>
+            <div class="row between mt-8">
+              <span class="sr-title" id="engineLabel">Siaga</span>
+              <span class="dot-indicator" id="engineDot"></span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================= WORKSPACE ================= -->
+        <main class="workspace" id="workspace">
+          <!-- ---- Dashboard ---- -->
+          <section class="view active" data-view="dashboard">
+            <div class="stats-grid">
+              <div class="stat card card-pad">
+                <div class="dim">Virtual Camera</div>
+                <div class="stat-value" id="statStatus">OFF</div>
+              </div>
+              <div class="stat card card-pad">
+                <div class="dim">Sumber Aktif</div>
+                <div class="stat-value small" id="statSource">—</div>
+              </div>
+              <div class="stat card card-pad">
+                <div class="dim">Resolusi Output</div>
+                <div class="stat-value small" id="statResolution">1280 × 720</div>
+              </div>
+              <div class="stat card card-pad">
+                <div class="dim">FPS</div>
+                <div class="stat-value small" id="statFps">30</div>
+              </div>
+              <div class="stat card card-pad">
+                <div class="dim">Motion Simulation</div>
+                <div class="stat-value small" id="statMotion">OFF</div>
+              </div>
+              <div class="stat card card-pad">
+                <div class="dim">Quick Button</div>
+                <div class="stat-value small" id="statQuick">OFF</div>
+              </div>
+            </div>
+
+            <div class="preview-slot" data-slot="dashboard"></div>
+
+            <div class="row wrap mt-12" style="gap: 8px">
+              <button class="btn btn-primary" id="dashGoMedia">Tambah / Pilih Media</button>
+              <button class="btn" id="dashGoMotion">Buka Motion Studio</button>
+              <button class="btn btn-ghost" id="dashReload">Muat Ulang Media</button>
+            </div>
+          </section>
+
+          <!-- ---- Media Library ---- -->
+          <section class="view" data-view="media">
+            <h2 class="view-title">Media Library</h2>
+
+            <div class="dropzone card" id="dropzone">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+              <div class="dz-title">Tarik & lepas file, klik untuk memilih, atau tekan CTRL + V untuk paste</div>
+              <div class="dim">Gambar: JPG, JPEG, PNG, WEBP, GIF — Video: MP4, WEBM, dan lainnya yang didukung browser</div>
+              <button class="btn btn-primary mt-8" id="mediaUploadBtn">Pilih File</button>
+            </div>
+
+            <div class="url-add row mt-12" style="gap: 8px">
+              <input class="input grow" id="mediaUrlInput" placeholder="Tempel remote image/video URL, atau data: URL" />
+              <button class="btn" id="mediaUrlAdd">Tambah dari URL</button>
+            </div>
+
+            <div class="row between mt-12">
+              <div class="row" style="gap: 8px">
+                <span class="card-title" style="margin: 0">Daftar Media (<span id="mediaCount">0</span>)</span>
+              </div>
+              <div class="row" style="gap: 8px">
+                <button class="btn btn-sm btn-ghost" id="mediaSortBtn">Urutkan: Terbaru</button>
+                <button class="btn btn-sm btn-danger" id="mediaClearBtn">Hapus Semua</button>
+              </div>
+            </div>
+
+            <div class="media-grid" id="mediaGrid"></div>
+            <div class="empty-note" id="mediaEmpty">Belum ada media. Tambahkan gambar atau video di atas.</div>
+          </section>
+
+          <!-- ---- Virtual Camera ---- -->
+          <section class="view" data-view="camera">
+            <h2 class="view-title">Virtual Camera &amp; Transform Editor</h2>
+            <div class="preview-slot" data-slot="camera"></div>
+
+            <div class="preview-toolbar card card-pad mt-12">
+              <div class="row wrap" style="gap: 8px">
+                <div class="segment" id="fitSegment">
+                  <button data-fit="contain">Contain</button>
+                  <button data-fit="cover">Cover</button>
+                  <button data-fit="fill">Fill</button>
+                  <button data-fit="crop">Crop</button>
+                </div>
+                <div class="row grow" style="justify-content: flex-end; gap: 8px">
+                  <button class="btn btn-sm" id="flipHBtn">Flip H</button>
+                  <button class="btn btn-sm" id="flipVBtn">Flip V</button>
+                  <button class="btn btn-sm" id="resetTransformBtn">Reset Transform</button>
+                  <label class="row" style="gap: 6px"><span class="dim">Handles</span>
+                    <span class="switch" style="width: 40px; height: 22px"><input type="checkbox" id="showHandlesToggle" checked /><span class="track"></span><span class="thumb" style="width:16px;height:16px"></span></span>
+                  </label>
+                </div>
+              </div>
+              <div class="dim mt-8">Tarik bagian tengah untuk memindahkan · tarik 8 handle untuk resize · lingkaran di atas untuk rotasi · tahan SHIFT untuk menjaga rasio.</div>
+            </div>
+          </section>
+
+          <!-- ---- Motion Studio ---- -->
+          <section class="view" data-view="motion">
+            <h2 class="view-title">Motion Studio</h2>
+            <p class="dim">Beri gerakan halus pada gambar statis agar terlihat seperti kamera sungguhan. Kontrol lengkap ada di panel kanan.</p>
+            <div class="preview-slot" data-slot="motion"></div>
+
+            <div class="style-cards mt-12" id="styleCards">
+              <button class="style-card" data-style="natural">
+                <div class="sc-name">Natural</div>
+                <div class="sc-desc">Gerakan seimbang &amp; organik</div>
+              </button>
+              <button class="style-card" data-style="gentle">
+                <div class="sc-name">Gentle</div>
+                <div class="sc-desc">Sangat halus &amp; tenang</div>
+              </button>
+              <button class="style-card" data-style="handheld">
+                <div class="sc-name">Handheld</div>
+                <div class="sc-desc">Mirip kamera genggam</div>
+              </button>
+              <button class="style-card" data-style="cinematic">
+                <div class="sc-name">Cinematic</div>
+                <div class="sc-desc">Lambat, drift &amp; zoom sinematik</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- ---- Settings ---- -->
+          <section class="view" data-view="settings">
+            <h2 class="view-title">Settings</h2>
+
+            <div class="settings-grid">
+              <div class="card card-pad">
+                <div class="card-title">Quick Access Button</div>
+                <div class="switch-row">
+                  <div class="sr-text"><span class="sr-title">Aktifkan tombol</span><span class="sr-sub">Tombol mengambang di halaman web</span></div>
+                  <label class="switch"><input type="checkbox" id="setQuickEnable" /><span class="track"></span><span class="thumb"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div class="sr-text"><span class="sr-title">Tampilkan</span><span class="sr-sub">Hide / Show tombol</span></div>
+                  <label class="switch"><input type="checkbox" id="setQuickVisible" /><span class="track"></span><span class="thumb"></span></label>
+                </div>
+                <div class="field mt-8">
+                  <span class="field-label">Posisi preset</span>
+                  <div class="segment" id="quickPosSegment">
+                    <button data-pos="tl">Kiri Atas</button>
+                    <button data-pos="tr">Kanan Atas</button>
+                    <button data-pos="bl">Kiri Bawah</button>
+                    <button data-pos="br">Kanan Bawah</button>
+                  </div>
+                </div>
+                <button class="btn btn-sm mt-8" id="quickResetPos">Reset ke posisi preset</button>
+              </div>
+
+              <div class="card card-pad">
+                <div class="card-title">Preferensi Antarmuka</div>
+                <div class="field">
+                  <span class="field-label">Tampilan default saat Studio dibuka</span>
+                  <select class="select" id="setDefaultView">
+                    <option value="dashboard">Dashboard</option>
+                    <option value="media">Media Library</option>
+                    <option value="camera">Virtual Camera</option>
+                    <option value="motion">Motion Studio</option>
+                  </select>
+                </div>
+                <div class="switch-row">
+                  <div class="sr-text"><span class="sr-title">Tampilkan handles transform</span><span class="sr-sub">Overlay editor pada preview</span></div>
+                  <label class="switch"><input type="checkbox" id="setShowHandles" checked /><span class="track"></span><span class="thumb"></span></label>
+                </div>
+              </div>
+
+              <div class="card card-pad">
+                <div class="card-title">Data &amp; Penyimpanan</div>
+                <div class="row between">
+                  <span class="dim">Pemakaian penyimpanan media</span>
+                  <span id="storageUsage" class="dim">—</span>
+                </div>
+                <div class="row wrap mt-12" style="gap: 8px">
+                  <button class="btn btn-sm" id="reloadBtn">Muat ulang konfigurasi</button>
+                  <button class="btn btn-sm btn-danger" id="resetConfigBtn">Reset konfigurasi</button>
+                  <button class="btn btn-sm btn-danger" id="clearAllBtn">Hapus semua media</button>
+                </div>
+              </div>
+
+              <div class="card card-pad">
+                <div class="card-title">Tentang &amp; Keterbatasan</div>
+                <div class="dim" id="aboutText">
+                  Virtual Camera Studio bekerja dengan meng-override
+                  <code>navigator.mediaDevices.getUserMedia()</code> pada halaman web.
+                  Beberapa situs dengan proteksi ketat, iframe lintas origin, atau
+                  halaman internal browser mungkin tidak dapat dijangkau.
+                </div>
+                <button class="btn btn-sm btn-ghost mt-8" id="aboutMoreBtn">Lihat daftar keterbatasan</button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- ================= RIGHT PANEL ================= -->
+        <aside class="right-panel" id="rightPanel">
+          <div class="rp-section">
+            <div class="card-title">Output</div>
+            <div class="field">
+              <span class="field-label">Preset dimensi</span>
+              <select class="select" id="outPreset"></select>
+            </div>
+            <div class="field-row">
+              <div class="field" style="margin: 0">
+                <span class="field-label">Width</span>
+                <input class="input" type="number" id="outWidth" min="16" max="4096" step="2" />
+              </div>
+              <div class="field" style="margin: 0">
+                <span class="field-label">Height</span>
+                <input class="input" type="number" id="outHeight" min="16" max="4096" step="2" />
+              </div>
+            </div>
+            <div class="field mt-12">
+              <span class="field-label">Frame Rate (FPS)</span>
+              <select class="select" id="outFps"></select>
+            </div>
+            <button class="btn btn-sm btn-block mt-8" id="outApply">Terapkan ukuran</button>
+          </div>
+
+          <div class="rp-section">
+            <div class="card-title">Position</div>
+            <div class="field-row">
+              <div class="field" style="margin: 0">
+                <span class="field-label">Position X</span>
+                <input class="input" type="number" id="posX" step="1" />
+              </div>
+              <div class="field" style="margin: 0">
+                <span class="field-label">Position Y</span>
+                <input class="input" type="number" id="posY" step="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rp-section">
+            <div class="card-title">Size &amp; Scale</div>
+            <div class="field-row">
+              <div class="field" style="margin: 0">
+                <span class="field-label">Width</span>
+                <input class="input" type="number" id="sizeW" step="1" />
+              </div>
+              <div class="field" style="margin: 0">
+                <span class="field-label">Height</span>
+                <input class="input" type="number" id="sizeH" step="1" />
+              </div>
+            </div>
+            <div class="switch-row">
+              <div class="sr-text"><span class="sr-title">Lock Aspect Ratio</span></div>
+              <label class="switch"><input type="checkbox" id="lockAspect" /><span class="track"></span><span class="thumb"></span></label>
+            </div>
+            <div class="field">
+              <span class="field-label">Scale X <span id="scaleXVal" class="dim">1.00</span></span>
+              <input class="range" type="range" id="scaleX" min="0.1" max="3" step="0.01" />
+            </div>
+            <div class="field">
+              <span class="field-label">Scale Y <span id="scaleYVal" class="dim">1.00</span></span>
+              <input class="range" type="range" id="scaleY" min="0.1" max="3" step="0.01" />
+            </div>
+          </div>
+
+          <div class="rp-section">
+            <div class="card-title">Rotation</div>
+            <div class="field">
+              <span class="field-label">Rotation <span id="rotVal" class="dim">0°</span></span>
+              <input class="range" type="range" id="rotRange" min="-180" max="180" step="0.5" />
+            </div>
+            <div class="row" style="gap: 8px">
+              <button class="btn btn-sm grow" id="rotLeft">−90°</button>
+              <button class="btn btn-sm grow" id="rotZero">0°</button>
+              <button class="btn btn-sm grow" id="rotRight">+90°</button>
+            </div>
+          </div>
+
+          <div class="rp-section">
+            <div class="card-title">Motion Simulation</div>
+            <div class="switch-row">
+              <div class="sr-text"><span class="sr-title">Aktifkan Motion</span><span class="sr-sub">ON/OFF gerakan halus</span></div>
+              <label class="switch"><input type="checkbox" id="motionEnable" /><span class="track"></span><span class="thumb"></span></label>
+            </div>
+            <div class="field mt-8">
+              <span class="field-label">Movement Style</span>
+              <select class="select" id="motionStyle"></select>
+            </div>
+            <div class="field">
+              <span class="field-label">Motion Speed <span id="motionSpeedVal" class="dim">30%</span></span>
+              <input class="range" type="range" id="motionSpeed" min="0" max="100" step="1" />
+            </div>
+            <div class="field">
+              <span class="field-label">Motion Intensity <span id="motionIntensityVal" class="dim">30%</span></span>
+              <input class="range" type="range" id="motionIntensity" min="0" max="100" step="1" />
+            </div>
+            <div class="field">
+              <span class="field-label">Zoom Intensity <span id="motionZoomVal" class="dim">25%</span></span>
+              <input class="range" type="range" id="motionZoom" min="0" max="100" step="1" />
+            </div>
+            <div class="field">
+              <span class="field-label">Sway Intensity <span id="motionSwayVal" class="dim">30%</span></span>
+              <input class="range" type="range" id="motionSway" min="0" max="100" step="1" />
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ================= BOTTOM BAR ================= -->
+      <footer class="bottom-bar">
+        <div class="bb-left">
+          <span class="dim">Sumber Aktif</span>
+          <span class="chip" id="bbSource">—</span>
+        </div>
+        <div class="media-strip" id="mediaStrip"></div>
+        <div class="bb-right">
+          <button class="btn btn-sm btn-icon" id="playPauseBtn" title="Play / Pause video">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </button>
+          <button class="btn btn-sm btn-icon" id="restartBtn" title="Ulangi video">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v4h4"></path></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Preview stage (dipindah ke view yang aktif) -->
+    <div class="preview-stage hidden" id="previewStage">
+      <div class="stage" id="stage">
+        <canvas id="previewCanvas"></canvas>
+        <div class="stage-empty" id="stageEmpty">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+          <div>Pilih media dari Media Library untuk melihat preview</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal keterbatasan -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal card">
+        <div class="card-title">Keterbatasan Teknis Chrome Extension</div>
+        <ul class="lim-list">
+          <li><b>Halaman internal browser</b> (chrome://, chrome-extension:// milik lain, Chrome Web Store) tidak dapat di-inject.</li>
+          <li><b>Iframe lintas origin</b> tidak digantikan karena injeksi hanya pada frame utama.</li>
+          <li><b>CORS</b>: URL remote harus mengizinkan akses lintas-origin agar bisa diunduh sebagai Blob. Media lintas-origin tanpa CORS akan "menajiskan" canvas sehingga captureStream gagal.</li>
+          <li><b>Situs dengan proteksi ketat</b> (mis. memeriksa deviceId, memakai WebRTC stats, atau mendeteksi manipulasi) mungkin gagal.</li>
+          <li><b>Autoplay video</b> dapat diblokir jika belum ada interaksi pengguna; video tetap dimulai otomatis karena dibisukan (muted).</li>
+          <li><b>Kontrol pada tab non-aktif</b>: requestAnimationFrame berhenti saat tab tidak terlihat, sehingga frame preview/dorong terhenti sementara.</li>
+          <li><b>Chrome Android standar</b> tidak mendukung extension MV3 penuh; dukungan mobile bergantung pada browser yang menyediakan API extension.</li>
+          <li><b>Audio</b> selalu diambil dari mikrofon asli (audio tidak dapat diganti dengan media file tanpa Web Audio + sumber audio).</li>
+        </ul>
+        <button class="btn btn-block mt-12" id="modalClose">Mengerti</button>
+      </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden />
+    <div class="toast-wrap" id="toastWrap" style="top: 16px; right: 16px"></div>
+
+    <script src="storage.js"></script>
+    <script src="motion.js"></script>
+    <script src="renderer.js"></script>
+    <script src="media-manager.js"></script>
+    <script src="transform-editor.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>
